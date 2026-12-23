@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Erori e-Factura explicate</title>
+<meta name="claude:search" content="Dicționar de erori e-Factura în română. Lipești mesajul de respingere și vezi pe înțeles cauza, câmpul greșit și cum se corectează. Are și o listă cu toate codurile, cu căutare. Pagină albă cu negru și roșu. Se mai numește: coduri BR-RO, erori RO_CIUS, erori validare ANAF.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f3f3f3);--mut:light-dark(#595959,#adadad);--line:light-dark(#d4d4d4,#3a3a3a);--red:light-dark(#d6002a,#ff5a72);--soft:light-dark(#f3f3f3,#1c1c1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,Arial,sans-serif;overflow-x:clip}
+main,footer{max-width:1000px;margin:auto;padding:28px max(16px,4vw)}
+h1{font-size:clamp(32px,6vw,50px);line-height:1.05;font-weight:800;font-stretch:112%;margin:0 0 12px}
+h2{font-size:26px;line-height:1.15;margin:44px 0 12px;font-weight:800}h3{font-size:20px;line-height:1.25;margin:0 0 8px}
+p{margin:0 0 10px;max-width:68ch}a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+label{display:block;font-weight:700;margin:18px 0 6px}
+textarea,input{width:100%;font:16px/1.5 Archivo,Arial,sans-serif;color:var(--ink);background:var(--soft);border:2px solid var(--ink);border-radius:0;padding:12px}
+textarea{min-height:120px;resize:vertical}
+button{font:700 16px Archivo,Arial,sans-serif;min-height:44px;padding:0 18px;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer;margin:10px 8px 0 0}
+.mic{color:var(--mut);font-size:14px}
+article{border-top:5px solid var(--ink);padding:16px 0 22px;display:grid;grid-template-columns:190px minmax(0,1fr);gap:6px 28px}
+.cod{font-weight:800;font-size:20px;color:var(--red);overflow-wrap:anywhere}
+.unde{background:var(--soft);padding:10px 12px;margin-bottom:12px}
+pre{margin:4px 0 10px;padding:10px 12px;background:var(--soft);font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+details{border-top:1px solid var(--line)}summary{cursor:pointer;padding:12px 0;min-height:44px}summary b{color:var(--red);margin-right:8px}
+details article{border:0;padding-top:0;display:block}details .cod,details h3{display:none}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(max-width:640px){article{display:block}.cod{margin-bottom:4px}}
+</style>
+<main>
+<h1>Ce înseamnă eroarea e-Factura</h1>
+<p>Lipește mesajul primit la respingerea facturii. Vezi ce s-a întâmplat, unde este greșeala și cum o corectezi.</p>
+<label for="mesaj">Mesajul de eroare</label>
+<textarea id="mesaj" spellcheck="false">E: validari globale SCHEMATRON eroare: [BR-RO-100]-Daca Codul tarii Cumparatorului (BT-55) este RO si Subdiviziunea tarii Cumparatorului (BT-54) este RO-B, atunci Localitatea Cumparatorului (BT-52) trebuie sa fie codificata folosind lista de coduri SECTOR-RO.</textarea>
+<button id="gol" type="button">Golește</button>
+<p class="mic" id="nota">Mesajul de mai sus este un exemplu. Textul rămâne în telefonul sau calculatorul tău.</p>
+<section id="rezultat" aria-live="polite"></section>
+<h2>Toate codurile</h2>
+<label for="filtru">Caută după cod sau cuvânt</label>
+<input id="filtru" type="search" placeholder="sector, scadență, BR-CO-15">
+<p class="mic" id="cate"></p>
+<div id="lista"></div>
+</main>
+<footer>
+<p>Codurile vin din regulile oficiale RO_CIUS 1.0.1 (pachetul ro16931-ubl-1.0.9) și din standardul european EN 16931. Explicațiile sunt scrise independent și nu sunt ale ANAF.</p>
+<p>Pagina nu validează factura și nu ține loc de sfat fiscal. Pentru regimul de TVA, întreabă contabilul.</p>
+</footer>
+<script id="date" type="application/json">/*DATE*/</script>
+<script type="module">
+/*CAUTA*/
+{
+const erori=JSON.parse(document.getElementById('date').textContent).erori;
+const $=i=>document.getElementById(i);
+const h=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const simplu=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const fisa=(cod,e,campuri=[])=>e?`<article><div class="cod">${h(cod)}</div><div><h3>${h(e.titlu)}</h3>${campuri.length?`<p class="unde"><b>Câmpul din mesaj:</b> ${campuri.map(c=>h(e.campuri[c])+' ('+h(c)+')').join('; ')}</p>`:''}<p>${h(e.cauza)}</p><p><b>Cum corectezi:</b> ${h(e.rezolvare)}</p>${e.exemplu?`<span class="mic">Greșit</span><pre>${h(e.exemplu.gresit)}</pre><span class="mic">Corect</span><pre>${h(e.exemplu.corect)}</pre>`:''}</div></article>`
+:`<article><div class="cod">${h(cod)}</div><div><h3>Cod neexplicat încă</h3><p>Acest cod nu este în dicționar. Verifică textul complet al mesajului sau întreabă furnizorul programului de facturare.</p></div></article>`;
+const arata=()=>{
+  const t=$('mesaj').value,r=cauta(t,erori);
+  $('rezultat').innerHTML=r.length?r.map(x=>fisa(x.cod,x.eroare,x.campuri)).join(''):t.trim()?'<p>Nu am găsit niciun cod care începe cu BR-. Lipește mesajul complet.</p>':'';
+};
+const filtreaza=()=>{
+  const q=simplu($('filtru').value.trim());
+  const l=erori.filter(e=>simplu([e.cod,e.titlu,e.cauza,e.rezolvare,...Object.values(e.campuri)].join(' ')).includes(q));
+  $('cate').textContent=l.length===1?'1 cod':l.length+(l.length%100>=20||(l.length&&l.length%100===0)?' de':'')+' coduri';
+  $('lista').innerHTML=l.map(e=>`<details><summary><b>${h(e.cod)}</b>${h(e.titlu)}</summary>${fisa(e.cod,e)}</details>`).join('');
+};
+$('mesaj').addEventListener('input',()=>{$('nota').textContent='Textul rămâne în telefonul sau calculatorul tău.';arata()});
+$('gol').addEventListener('click',()=>{$('mesaj').value='';$('mesaj').dispatchEvent(new Event('input',{bubbles:true}));$('mesaj').focus()});
+$('filtru').addEventListener('input',filtreaza);
+arata();filtreaza();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i);if(e&&was[i]===a&&v(e)!==b){e.value=b;e.dispatchEvent(new Event('input',{bubbles:true}))}})})</script>
+</body>
+</html>

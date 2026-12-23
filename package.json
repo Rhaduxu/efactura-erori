@@ -1,0 +1,11 @@
+{
+  "name": "efactura-erori",
+  "version": "0.1.0",
+  "description": "Erorile de validare RO e-Factura (RO_CIUS, EN 16931) explicate în română, ca date JSON.",
+  "type": "module",
+  "exports": { ".": "./src/cauta.mjs", "./erori.json": "./data/erori.json" },
+  "files": ["src/cauta.mjs", "data/erori.json"],
+  "scripts": { "test": "node --test", "build": "python3 scripts/build.py" },
+  "keywords": ["e-factura", "anaf", "ro-cius", "en16931", "ubl"],
+  "license": "MIT"
+}
