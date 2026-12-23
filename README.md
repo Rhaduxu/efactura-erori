@@ -2,7 +2,9 @@
 
 Erorile de validare RO e-Factura, explicate în română. Pentru fiecare cod: ce înseamnă, ce câmp este greșit și cum se corectează.
 
-- **Pentru contabili și firme:** pagina din `docs/index.html`. Lipești mesajul de respingere și primești explicația. Textul nu pleacă din browser.
+> **Doar informativ.** Nu este consultanță fiscală sau contabilă. Vezi [DISCLAIMER.md](DISCLAIMER.md).
+
+- **Pentru contabili și firme:** [pagina de căutare](https://rhaduxu.github.io/efactura-erori/). Lipești mesajul de respingere și primești explicația. Textul nu pleacă din browser.
 - **Pentru programatori:** `data/erori.json`, pe care îl poți folosi în orice limbaj.
 
 ## Ce acoperă
